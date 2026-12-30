@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: freshcart-demo
+    name: freshcart-full-web
     runtime: python
     plan: free
     buildCommand: pip install -r requirements.txt

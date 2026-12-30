@@ -1,0 +1,2 @@
+
+{% extends "base.html" %}{% block content %}<small>ADMIN</small><h1>Customers</h1>{% for c in customers %}<div class="line"><div><b>{{c.Name}}</b><p class="muted">{{c.Email}} · {{c.PhoneNumber}} · {{c.Address}}</p></div><form method="post" action="/admin/customers/toggle/{{c.Id}}"><button class="btn secondary">{{'Deactivate' if c.IsActive else 'Activate'}}</button></form></div>{% else %}<p>No customers.</p>{% endfor %}{% endblock %}

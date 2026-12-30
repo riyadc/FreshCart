@@ -1,0 +1,5 @@
+
+{% extends "base.html" %}{% block content %}<section class="formcard"><small>FRESHCART ACCOUNT</small><h2>{{'Create account' if mode=='register' else 'Welcome back'}}</h2><form method="post" class="stack">
+{% if mode=='register' %}<label>Full name<input name="name" required></label>{% endif %}
+<label>Email<input type="email" name="email" required></label>{% if mode=='register' %}<label>Phone<input name="phone"></label><label>Address<textarea name="address"></textarea></label>{% endif %}
+<label>Password<input type="password" name="password" minlength="8" required></label><button class="btn">{{'Register' if mode=='register' else 'Sign in'}}</button></form><p class="muted">{% if mode=='register' %}Already registered? <a href="/login">Sign in</a>{% else %}New to FreshCart? <a href="/register">Create account</a>{% endif %}</p></section>{% endblock %}

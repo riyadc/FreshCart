@@ -1,0 +1,2 @@
+
+{% extends "base.html" %}{% block content %}<section class="formcard"><small>ACCOUNT SETTINGS</small><h2>My profile</h2><form method="post" action="/profile/update" class="stack"><label>Name<input name="name" value="{{u.Name}}" required></label><label>Email<input value="{{u.Email}}" disabled></label><label>Phone<input name="phone" value="{{u.PhoneNumber}}"></label><label>Address<textarea name="address">{{u.Address}}</textarea></label><button class="btn">Save profile</button></form></section>{% endblock %}
