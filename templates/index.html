@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FreshCart | Online Grocery Store</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <header class="navbar">
+    <a class="brand" href="/">FreshCart<span>.</span></a>
+    <nav><a href="#products">Products</a><a href="#manage">Manage Products</a></nav>
+    <span class="tagline">Fresh groceries, easy shopping</span>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">WELCOME TO FRESHCART</p>
+        <h1>Everyday groceries,<br><span>fresh to your door.</span></h1>
+        <p>Manage your grocery products, prices and stock from one simple dashboard.</p>
+      </div>
+      <div class="hero-icon">🥬</div>
+    </section>
+
+    <section id="manage" class="panel">
+      <div class="section-heading">
+        <div><p class="eyebrow">PRODUCT MANAGEMENT</p><h2 id="formHeading">Add a product</h2></div>
+        <span class="small-label">SQLite database</span>
+      </div>
+      <form id="productForm" class="product-form">
+        <input type="hidden" id="productId">
+        <label>Product name<input type="text" id="productName" placeholder="e.g. Fresh Apples" required></label>
+        <label>Category
+          <select id="productCategory" required>
+            <option value="">Select category</option>
+            <option>Fruits</option><option>Vegetables</option>
+            <option>Dairy</option><option>Bakery</option><option>Meat & Fish</option><option>Grocery</option>
+          </select>
+        </label>
+        <label>Price (৳)<input type="number" id="productPrice" min="0" step="0.01" placeholder="0.00" required></label>
+        <label>Stock quantity<input type="number" id="productStock" min="0" step="1" placeholder="0" required></label>
+        <div class="form-actions">
+          <button class="btn-primary" type="submit" id="saveButton">Add Product</button>
+          <button class="btn-light" type="button" id="cancelButton" hidden>Cancel edit</button>
+        </div>
+      </form>
+      <p id="message" class="message" role="status"></p>
+    </section>
+
+    <section id="products" class="products-section">
+      <div class="section-heading">
+        <div><p class="eyebrow">FRESHCART INVENTORY</p><h2>Product catalog</h2></div>
+        <input id="searchInput" class="search" type="search" placeholder="Search products...">
+      </div>
+      <div class="stats"><span id="productCount">0 products</span><span>Live inventory list</span></div>
+      <div id="productGrid" class="product-grid"></div>
+      <p id="emptyState" class="empty" hidden>No products found. Add your first product above.</p>
+    </section>
+  </main>
+  <footer>© 2026 FreshCart · CSE 3292 Web Development Fundamentals</footer>
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
